@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="dx12_1/dx12_1.vcxproj">
+    <Deploy />
+  </Project>
+</Solution>
