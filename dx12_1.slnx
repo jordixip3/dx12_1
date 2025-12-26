@@ -4,7 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="dx12_1/dx12_1.vcxproj">
+  <Project Path="dx12_1/dx12_1.vcxproj" Id="42e565bf-14f7-451a-8405-b7a57b03df72">
     <Deploy />
   </Project>
 </Solution>
