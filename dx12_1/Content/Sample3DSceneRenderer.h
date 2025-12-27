@@ -3,6 +3,11 @@
 #include "..\Common\DeviceResources.h"
 #include "..\Common\StepTimer.h"
 #include "ShaderStructures.h"
+#include <d3d12.h>
+#include <memory>
+#include <vector>
+#include <wrl/client.h>
+
 
 namespace dx12_1 {
 // Este representador de ejemplo crea una instancia de una canalización de
