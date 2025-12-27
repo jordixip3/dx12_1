@@ -1,61 +1,71 @@
 ﻿#pragma once
 
 #include "..\Common\DeviceResources.h"
-#include "ShaderStructures.h"
 #include "..\Common\StepTimer.h"
+#include "ShaderStructures.h"
+#include <d3d12.h>
+#include <memory>
+#include <vector>
+#include <wrl/client.h>
 
-namespace dx12_1
-{
-	// Este representador de ejemplo crea una instancia de una canalización de representación básica.
-	class Sample3DSceneRenderer
-	{
-	public:
-		Sample3DSceneRenderer(const std::shared_ptr<DX::DeviceResources>& deviceResources);
-		~Sample3DSceneRenderer();
-		void CreateDeviceDependentResources();
-		void CreateWindowSizeDependentResources();
-		void Update(DX::StepTimer const& timer);
-		bool Render();
-		void SaveState();
 
-		void StartTracking();
-		void TrackingUpdate(float positionX);
-		void StopTracking();
-		bool IsTracking() { return m_tracking; }
+namespace dx12_1 {
+// Este representador de ejemplo crea una instancia de una canalización de
+// representación básica.
+class Sample3DSceneRenderer {
+public:
+  Sample3DSceneRenderer(
+      const std::shared_ptr<DX::DeviceResources> &deviceResources);
+  ~Sample3DSceneRenderer();
+  void CreateDeviceDependentResources();
+  void CreateWindowSizeDependentResources();
+  void Update(DX::StepTimer const &timer);
+  bool Render();
+  void SaveState();
 
-	private:
-		void LoadState();
-		void Rotate(float radians);
+  void StartTracking();
+  void TrackingUpdate(float positionX);
+  void StopTracking();
+  bool IsTracking() { return m_tracking; }
 
-	private:
-		// Los búferes de constantes deben tener una alineación de 256 bytes.
-		static const UINT c_alignedConstantBufferSize = (sizeof(ModelViewProjectionConstantBuffer) + 255) & ~255;
+private:
+  void LoadState();
+  void Rotate(float radians);
 
-		// Puntero almacenado en caché para los recursos del dispositivo.
-		std::shared_ptr<DX::DeviceResources> m_deviceResources;
+private:
+  // Los búferes de constantes deben tener una alineación de 256 bytes.
+  static const UINT c_alignedConstantBufferSize =
+      (sizeof(ModelViewProjectionConstantBuffer) + 255) & ~255;
 
-		// Recursos de Direct3D para la geometría de cubo.
-		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList>	m_commandList;
-		Microsoft::WRL::ComPtr<ID3D12RootSignature>			m_rootSignature;
-		Microsoft::WRL::ComPtr<ID3D12PipelineState>			m_pipelineState;
-		Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>		m_cbvHeap;
-		Microsoft::WRL::ComPtr<ID3D12Resource>				m_vertexBuffer;
-		Microsoft::WRL::ComPtr<ID3D12Resource>				m_indexBuffer;
-		Microsoft::WRL::ComPtr<ID3D12Resource>				m_constantBuffer;
-		ModelViewProjectionConstantBuffer					m_constantBufferData;
-		UINT8*												m_mappedConstantBuffer;
-		UINT												m_cbvDescriptorSize;
-		D3D12_RECT											m_scissorRect;
-		std::vector<byte>									m_vertexShader;
-		std::vector<byte>									m_pixelShader;
-		D3D12_VERTEX_BUFFER_VIEW							m_vertexBufferView;
-		D3D12_INDEX_BUFFER_VIEW								m_indexBufferView;
+  // Puntero almacenado en caché para los recursos del dispositivo.
+  std::shared_ptr<DX::DeviceResources> m_deviceResources;
 
-		// Variables usadas con el bucle de representación.
-		bool	m_loadingComplete;
-		float	m_radiansPerSecond;
-		float	m_angle;
-		bool	m_tracking;
-	};
-}
+  // Recursos de Direct3D para la geometría de cubo.
+  Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> m_commandList;
+  Microsoft::WRL::ComPtr<ID3D12RootSignature> m_rootSignature;
+  Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pipelineState;
+  Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> m_cbvHeap;
+  Microsoft::WRL::ComPtr<ID3D12Resource> m_vertexBuffer;
+  Microsoft::WRL::ComPtr<ID3D12Resource> m_indexBuffer;
+  Microsoft::WRL::ComPtr<ID3D12Resource> m_sphereVertexBuffer;
+  Microsoft::WRL::ComPtr<ID3D12Resource> m_sphereIndexBuffer;
+  Microsoft::WRL::ComPtr<ID3D12Resource> m_constantBuffer;
+  ModelViewProjectionConstantBuffer m_constantBufferData;
+  UINT8 *m_mappedConstantBuffer;
+  UINT m_cbvDescriptorSize;
+  D3D12_RECT m_scissorRect;
+  std::vector<byte> m_vertexShader;
+  std::vector<byte> m_pixelShader;
+  D3D12_VERTEX_BUFFER_VIEW m_vertexBufferView;
+  D3D12_INDEX_BUFFER_VIEW m_indexBufferView;
+  D3D12_VERTEX_BUFFER_VIEW m_sphereVertexBufferView;
+  D3D12_INDEX_BUFFER_VIEW m_sphereIndexBufferView;
+  UINT m_sphereIndexCount;
 
+  // Variables usadas con el bucle de representación.
+  bool m_loadingComplete;
+  float m_radiansPerSecond;
+  float m_angle;
+  bool m_tracking;
+};
+} // namespace dx12_1
