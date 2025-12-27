@@ -82,6 +82,15 @@ public:
   D2D1::Matrix3x2F GetOrientationTransform2D() const {
     return m_orientationTransform2D;
   }
+  ID3D11On12Device *GetD3D11On12Device() const {
+    return m_d3d11On12Device.Get();
+  }
+  ID3D11Resource *GetD3D11RenderTarget() const {
+    return m_d3d11RenderTargets[m_currentFrame].Get();
+  }
+  ID3D11DeviceContext *GetD3D11DeviceContext() const {
+    return m_d3d11DeviceContext.Get();
+  }
 
 private:
   void CreateDeviceIndependentResources();

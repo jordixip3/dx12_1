@@ -43,7 +43,13 @@ void SampleFpsTextRenderer::Update(std::wstring text) {
 
 void SampleFpsTextRenderer::Render() {
   ID2D1DeviceContext2 *d2dContext = m_deviceResources->GetD2DDeviceContext();
+  ID3D11On12Device *d3d11On12Device = m_deviceResources->GetD3D11On12Device();
+  ID3D11Resource *wrappedResource = m_deviceResources->GetD3D11RenderTarget();
+
   d2dContext->SaveDrawingState(m_stateBlock.Get());
+
+  d3d11On12Device->AcquireWrappedResources(&wrappedResource, 1);
+
   d2dContext->BeginDraw();
   d2dContext->SetTarget(m_deviceResources->GetD2DTargetBitmap());
   d2dContext->SetTransform(m_deviceResources->GetOrientationTransform2D());
@@ -52,6 +58,10 @@ void SampleFpsTextRenderer::Render() {
                                m_whiteBrush.Get());
   }
   HRESULT hr = d2dContext->EndDraw();
+
+  d3d11On12Device->ReleaseWrappedResources(&wrappedResource, 1);
+  m_deviceResources->GetD3D11DeviceContext()->Flush();
+
   if (hr != D2DERR_RECREATE_TARGET) {
     DX::ThrowIfFailed(hr);
   }

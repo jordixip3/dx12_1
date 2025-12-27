@@ -235,8 +235,12 @@ void DX::DeviceResources::CreateWindowSizeDependentResources() {
         IID_PPV_ARGS(&d3d11Resource)));
     ComPtr<IDXGISurface> dxgiSurface;
     DX::ThrowIfFailed(d3d11Resource.As(&dxgiSurface));
+    D2D1_BITMAP_PROPERTIES1 bitmapProperties = D2D1::BitmapProperties1(
+        D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
+        D2D1::PixelFormat(m_backBufferFormat, D2D1_ALPHA_MODE_PREMULTIPLIED),
+        m_dpi, m_dpi);
     DX::ThrowIfFailed(m_d2dContext->CreateBitmapFromDxgiSurface(
-        dxgiSurface.Get(), nullptr, &m_d2dTargetBitmap[n]));
+        dxgiSurface.Get(), &bitmapProperties, &m_d2dTargetBitmap[n]));
     m_d3d11RenderTargets[n] = d3d11Resource;
   }
   D3D12_HEAP_PROPERTIES depthHeapProperties =
